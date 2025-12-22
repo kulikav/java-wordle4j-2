@@ -31,7 +31,7 @@ public class WordleDictionaryLoader {
             String line;
             while ((line = bufferedReader.readLine()) != null) {
                 line = line.trim();
-                if (!line.isEmpty() && (line.length() == 5)) {
+                if (!line.isEmpty() && (line.length() == WordleGame.WORD_LENGTH)) {
                     line = line.toLowerCase();
                     line = line.replace('ё', 'е');
                     words.add(line);

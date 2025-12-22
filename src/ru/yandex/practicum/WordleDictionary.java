@@ -21,8 +21,8 @@ public class WordleDictionary {
     }
 
     public static String compareWords(String userAnswer, String answer) {
-        char[] chars = new char[5];
-        for (int i = 0; i < 5; i++) {
+        char[] chars = new char[WordleGame.WORD_LENGTH];
+        for (int i = 0; i < WordleGame.WORD_LENGTH; i++) {
             if (userAnswer.charAt(i) == answer.charAt(i)) {
                 chars[i] = '+';
 
@@ -51,7 +51,7 @@ public class WordleDictionary {
         while (true) {
             check = true;
             hint = getRandom();
-            for (int i = 0; i < 5; i++) {
+            for (int i = 0; i < WordleGame.WORD_LENGTH; i++) {
                 if (rightChars[i] != '*' & hint.charAt(i) != rightChars[i]) {
                     check = false;
                     break;

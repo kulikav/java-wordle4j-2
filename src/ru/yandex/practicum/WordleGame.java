@@ -34,6 +34,8 @@ public class WordleGame {
 
     String userAnswer;
 
+    public static final int WORD_LENGTH = 5;
+
     public WordleGame(WordleDictionary dictionary) {
 
         this.dictionary = dictionary;
@@ -54,14 +56,14 @@ public class WordleGame {
             userAnswer = userAnswer.toLowerCase();
             if (userAnswer == null || userAnswer.isEmpty()) {
                 userAnswer = dictionary.getHint(rightChars, charsInWord, charsNotInWord);
-                Wordle.printMessage(userAnswer);
+                System.out.println(userAnswer);
             }
-            if (userAnswer.length() != 5) {
-                Wordle.printMessage("Слово должно состоять из 5 символов");
+            if (userAnswer.length() != WORD_LENGTH) {
+                System.out.println("Слово должно состоять из " + WORD_LENGTH + " символов");
             } else if (userAnswers.contains(userAnswer)) {
-                Wordle.printMessage("Вы уже вводили данный ответ");
+                System.out.println("Вы уже вводили данный ответ");
             } else if (!dictionary.contains(userAnswer)) {
-                Wordle.printMessage("Такого слова нет в словаре");
+                System.out.println("Такого слова нет в словаре");
             } else {
                 cheked = true;
                 userAnswers.add(userAnswer);
@@ -74,7 +76,7 @@ public class WordleGame {
         } else {
             result = WordleDictionary.compareWords(userAnswer, answer);
             char charI;
-            for (int i = 0; i < 5; i++) {
+            for (int i = 0; i < WORD_LENGTH; i++) {
                 charI = userAnswer.charAt(i);
                 if (result.charAt(i) == '+') {
                     rightChars[i] = charI;

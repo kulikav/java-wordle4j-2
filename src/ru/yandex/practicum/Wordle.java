@@ -40,7 +40,7 @@ public class Wordle {
             wordleGame = new WordleGame(dictionary);
             System.out.println("Игра начата");
             while (wordleGame.getSteps() >= 1) {
-                System.out.println("введите слово из  5 букв, для подсказки нажмите Enter");
+                System.out.println("введите слово из " + WordleGame.WORD_LENGTH + " букв, для подсказки нажмите Enter");
                 message = wordleGame.readAnswer();
                 System.out.println(message);
             }
@@ -52,7 +52,4 @@ public class Wordle {
         }
     }
 
-    public static void printMessage(String message) {
-        System.out.println(message);
-    }
 }
